@@ -1,0 +1,47 @@
+{% extends 'posts/base.html' %}
+{% block content %}
+<div class="form-card">
+  <h2>Edit Post</h2>
+  <form method="POST">
+    {% csrf_token %}
+    <div class="form-group">
+      <label>Title</label>
+      <input type="text" name="title" value="{{ form.title.value|default:'' }}">
+      {% if form.title.errors %}<span class="field-error">❌ {{ form.title.errors.0 }}</span>{% endif %}
+    </div>
+    <div class="form-group">
+      <label>Content</label>
+      <textarea name="content">{{ form.content.value|default:'' }}</textarea>
+      {% if form.content.errors %}<span class="field-error">❌ {{ form.content.errors.0 }}</span>{% endif %}
+    </div>
+    <div class="form-group">
+      <label>Category</label>
+      <select name="category" class="form-select">
+        <option value="">-- Select Category --</option>
+        {% for cat in form.category.field.queryset %}
+          <option value="{{ cat.id }}"
+            {% if post.category.id == cat.id %}selected{% endif %}>
+            {{ cat.name }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+  <label>Tags</label>
+  <div class="checkbox-group">
+    {% for tag in form.tags.field.queryset %}
+      <label class="checkbox-label">
+        <input type="checkbox" name="tags" value="{{ tag.id }}"
+          {% if tag in post.tags.all %}checked{% endif %}>
+        {{ tag.name }}
+      </label>
+    {% endfor %}
+  </div>
+</div>
+    <div style="display:flex; gap:10px;">
+      <button type="submit" class="btn btn-warning">Update Post</button>
+      <a href="{% url 'post_detail' slug=post.slug %}" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

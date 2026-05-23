@@ -1,0 +1,497 @@
+/* ── Reset & Base ── */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: #4a90d9;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ── Navbar ── */
+.navbar {
+    background-color: #1a1a2e;
+    padding: 14px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar .brand {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.navbar .nav-links {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.navbar .nav-links a,
+.navbar .nav-links button {
+    color: #ccc;
+    font-size: 14px;
+    background: none;
+    border: 1px solid #555;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+}
+
+.navbar .nav-links a:hover,
+.navbar .nav-links button:hover {
+    background-color: #fff;
+    color: #1a1a2e;
+    text-decoration: none;
+    border-color: #fff;
+}
+
+.navbar .nav-links .btn-new {
+    background-color: #28a745;
+    color: #fff;
+    border-color: #28a745;
+}
+
+.navbar .nav-links .btn-new:hover {
+    background-color: #218838;
+}
+
+/* ── Container ── */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* ── Page Title ── */
+h1 {
+    font-size: 28px;
+    margin-bottom: 24px;
+    color: #1a1a2e;
+    border-left: 4px solid #4a90d9;
+    padding-left: 12px;
+}
+
+h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+    color: #1a1a2e;
+}
+
+/* ── Post Cards ── */
+.post-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid #e8e8e8;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+.card h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    border: none;
+    padding: 0;
+}
+
+.card h2 a {
+    color: #1a1a2e;
+}
+
+.card h2 a:hover {
+    color: #4a90d9;
+    text-decoration: none;
+}
+
+.card p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.card-footer {
+    font-size: 12px;
+    color: #aaa;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+/* ── Detail Page ── */
+.post-detail {
+    background: #fff;
+    border-radius: 10px;
+    padding: 32px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+
+.post-detail h1 {
+    border: none;
+    padding: 0;
+    margin-bottom: 8px;
+}
+
+.post-detail .meta {
+    color: #aaa;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.post-detail .content {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #444;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 20px;
+}
+
+.post-actions {
+    margin-top: 24px;
+    display: flex;
+    gap: 10px;
+}
+
+/* ── Forms ── */
+.form-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 32px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #444;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 15px;
+    font-family: inherit;
+    transition: border-color 0.2s;
+    background: #fafafa;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #4a90d9;
+    background: #fff;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 140px;
+}
+
+/* ── Buttons ── */
+.btn {
+    display: inline-block;
+    padding: 9px 20px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    font-family: inherit;
+}
+
+.btn-primary {
+    background-color: #4a90d9;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: #357abd;
+    text-decoration: none;
+    color: #fff;
+}
+
+.btn-warning {
+    background-color: #f0ad4e;
+    color: #fff;
+}
+
+.btn-warning:hover {
+    background-color: #ec971f;
+    text-decoration: none;
+    color: #fff;
+}
+
+.btn-danger {
+    background-color: #d9534f;
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background-color: #c9302c;
+    text-decoration: none;
+    color: #fff;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: #fff;
+}
+
+.btn-secondary:hover {
+    background-color: #545b62;
+    text-decoration: none;
+    color: #fff;
+}
+
+/* ── Alert / Empty state ── */
+.alert {
+    padding: 16px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.alert-info {
+    background-color: #e8f4fd;
+    border: 1px solid #b8daf7;
+    color: #31708f;
+}
+
+/* ── Delete Card ── */
+.delete-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 32px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    max-width: 480px;
+    margin: 0 auto;
+    text-align: center;
+    border-top: 4px solid #d9534f;
+}
+
+.delete-card h2 {
+    color: #d9534f;
+    margin-bottom: 12px;
+}
+
+.delete-card p {
+    color: #666;
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+/* ── Form Errors ── */
+.field-error {
+    display: block;
+    color: #d9534f;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* ── Pagination ── */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.page-info {
+    font-size: 14px;
+    color: #666;
+    padding: 8px 16px;
+    background: #fff;
+    border-radius: 7px;
+    border: 1px solid #ddd;
+}
+
+/* ── Form card button sizing ── */
+.form-card .btn {
+    padding: 10px 24px;
+    font-size: 15px;
+}
+
+
+/* ── Sidebar ── */
+.sidebar {
+    width: 220px;
+    flex-shrink: 0;
+}
+
+.sidebar-section {
+    background: #fff;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+
+.sidebar-section h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+    color: #1a1a2e;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 8px;
+}
+
+.sidebar-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar-section ul li {
+    margin-bottom: 8px;
+}
+
+.sidebar-section ul li a {
+    font-size: 14px;
+    color: #555;
+}
+
+.sidebar-section ul li a:hover,
+.active-filter {
+    color: #4a90d9 !important;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* ── Tag Cloud ── */
+.tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* ── Tag & Category Badges ── */
+.tag-badge {
+    display: inline-block;
+    background: #e8f4fd;
+    color: #4a90d9;
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid #b8daf7;
+    transition: all 0.2s;
+}
+
+.tag-badge:hover,
+.tag-active {
+    background: #4a90d9;
+    color: #fff !important;
+    text-decoration: none;
+    border-color: #4a90d9;
+}
+
+.category-badge {
+    display: inline-block;
+    background: #f0f7e6;
+    color: #5a8a1f;
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 6px;
+    border: 1px solid #c3e6a0;
+    margin-bottom: 8px;
+    transition: all 0.2s;
+}
+
+.category-badge:hover {
+    background: #5a8a1f;
+    color: #fff;
+    text-decoration: none;
+}
+
+/* ── Post Tags section ── */
+.post-tags {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* ── Form select & checkboxes ── */
+.form-select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 15px;
+    font-family: inherit;
+    background: #fafafa;
+    transition: border-color 0.2s;
+}
+
+.form-select:focus {
+    outline: none;
+    border-color: #4a90d9;
+    background: #fff;
+}
+
+.checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px;
+    background: #fafafa;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    color: #444;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: auto;
+    cursor: pointer;
+}
